@@ -722,7 +722,8 @@ if (copyText) copyText.textContent = 'Скопировать текст';
     function openDraft(message) {
       draft.value = message;
       updateDraft();
-      if (typeof dialog.showModal === 'function') { dialog.showModal(); } else { dialog.setAttribute('open', ''); }
+      dialog.style.display = 'grid'; if (typeof dialog.showModal === 'function') { dialog.showModal(); } else { dialog.setAttribute('open', ''); }
+
 
     }
     find('#send').addEventListener('click', () => {
@@ -740,7 +741,8 @@ if (copyText) copyText.textContent = 'Скопировать текст';
           card.querySelector('b').textContent + '. Подскажите, пожалуйста, стоимость и сроки.');
       });
     }
-    draft.addEventListener('input', updateDraft);
+    find('.dismiss').addEventListener('click', () => { dialog.style.display = 'none'; dialog.close(); });
+
     find('.dismiss').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
       if (event.target !== dialog) return;
