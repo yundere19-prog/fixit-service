@@ -743,12 +743,13 @@ if (copyText) copyText.textContent = 'Скопировать текст';
     }
     find('.dismiss').addEventListener('click', () => { dialog.style.display = 'none'; dialog.close(); });
 
-    find('.dismiss').addEventListener('click', () => dialog.close());
+    
     dialog.addEventListener('click', event => {
       if (event.target !== dialog) return;
       const box = dialog.getBoundingClientRect();
       if (event.clientX < box.left || event.clientX > box.right ||
-          event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+          event.clientY < box.top || event.clientY > box.bottom) dialog.close();});
+
     find('.copy')?.addEventListener('click', async () => {
     
       if (!draft.value.trim()) {
