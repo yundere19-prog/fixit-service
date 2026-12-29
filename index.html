@@ -722,15 +722,42 @@ if (copyText) copyText.textContent = 'Скопировать текст';
       
     }
     function openDraft(message) {
-      const url = emailTo + '&body=' + encodeURIComponent(message);
-window.location.href = url;
+  let box = document.getElementById('simple-modal');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'simple-modal';
+    box.style.cssText = 'position:fixed;inset:0;background:rgba(7,14,28,.75);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
+    box.innerHTML = '<div style="background:#fff;color:#101a2d;max-width:460px;width:100%;border-radius:20px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.3);position:relative">' +
+      '<button id="sm-close" type="button" style="position:absolute;right:14px;top:14px;font-size:22px;width:36px;height:36px;cursor:pointer">✕</button>' +
+      '<h3 style="font-size:1.35rem;margin-bottom:8px">Заявка мастеру</h3>' +
+      '<p style="color:#526077;font-size:.9rem;margin-bottom:12px">Отправьте расчёт на почту <b>fixitservice@yandex.ru</b> или скопируйте текст:</p>' +
+      '<textarea id="sm-text" rows="5" style="width:100%;padding:12px;border:1px solid #cdd7e6;border-radius:12px;margin-bottom:12px;font:inherit"></textarea>' +
+      '<a id="sm-mail" target="_blank" style="display:flex;align-items:center;justify-content:center;background:#1269f6;color:#fff;font-weight:600;padding:14px;border-radius:12px;margin-bottom:8px;text-decoration:none">Отправить на почту</a>' +
+      '<button id="sm-copy" type="button" style="width:100%;padding:12px;border:1px solid #cdd7e6;border-radius:12px;font-weight:600;color:#095ed5;cursor:pointer">Скопировать текст</button>' +
+      '</div>';
+    document.body.appendChild(box);
+    document.getElementById('sm-close').onclick = () => { box.style.display = 'none'; };
+    box.onclick = e => { if (e.target === box) box.style.display = 'none'; };
+    document.getElementById('sm-copy').onclick = () => {
+      navigator.clipboard?.writeText(document.getElementById('sm-text').value);
+      document.getElementById('sm-copy').textContent = 'Скопировано!';
+    };
+  }
+  document.getElementById('sm-text').value = message;
+  document.getElementById('sm-mail').href = 'mailto:fixitservice@yandex.ru?subject=' + encodeURIComponent('Заявка на ремонт Fixit Service') + '&body=' + encodeURIComponent(message);
+  document.getElementById('sm-copy').textContent = 'Скопировать текст';
+  box.style.display = 'flex';
+}
+
+      
+
 
 
       
       
 
 
-    }
+    
     find('#send').addEventListener('click', () => {
       openDraft([
         'Здравствуйте! Хочу уточнить стоимость ремонта.',
