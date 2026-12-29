@@ -716,8 +716,8 @@ const dialog = find('#request');
     function updateDraft() {
       const text = draft.value.trim();
       find('#continue').href = text ? emailTo + '&body=' + encodeURIComponent(text) : emailTo;
-
-      copyText.textContent = 'Скопировать текст';
+if (copyText) copyText.textContent = 'Скопировать текст';
+      
     }
     function openDraft(message) {
       draft.value = message;
@@ -747,8 +747,8 @@ const dialog = find('#request');
       const box = dialog.getBoundingClientRect();
       if (event.clientX < box.left || event.clientX > box.right ||
           event.clientY < box.top || event.clientY > box.bottom) dialog.close();
-    });
-    find('.copy').addEventListener('click', async () => {
+    find('.copy')?.addEventListener('click', async () => {
+    
       if (!draft.value.trim()) {
         draft.focus();
         return;
