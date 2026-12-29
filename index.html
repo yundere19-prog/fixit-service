@@ -585,7 +585,8 @@
     <h2 id="dialog-title">Сообщение мастеру</h2>
     <label class="message-note" for="draft">Уточните модель и детали поломки. Проверьте текст и отправьте его на почту.</label>
     <textarea id="draft" rows="6" maxlength="850" spellcheck="true"></textarea>
-    <a class="button primary" id="continue" href="mailto:fixitservice@yandex.ru"><svg class="icon" aria-hidden="true"><use href="#plane"/></svg>Отправить на почту</a>
+    <a class="button primary" id="continue" href="mailto:fixitservice@yandex.ru" target="_blank"><svg class="icon" aria-hidden="true"><use href="#plane"/></svg>Отправить на почту</a>
+
 
     <p class="alternative">Если почта не открылась, скопируйте текст или позвоните <a href="tel:+79527329400">+7 (952) 732-94-00</a></p>
 
@@ -720,7 +721,8 @@ const dialog = find('#request');
     function openDraft(message) {
       draft.value = message;
       updateDraft();
-      dialog.showModal();
+      if (typeof dialog.showModal === 'function') { dialog.showModal(); } else { dialog.setAttribute('open', ''); }
+
     }
     find('#send').addEventListener('click', () => {
       openDraft([
